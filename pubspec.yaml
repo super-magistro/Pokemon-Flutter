@@ -40,6 +40,8 @@ dev_dependencies:
     sdk: flutter
   flutter_bloc: ^9.0.0
   http: ^1.2.0
+  equatable: ^2.0.5 #permet de comparer facilement deux objets sans avoir à réécrire le code de comparaison soi-même
+  shared_preferences: ^2.3.3
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
