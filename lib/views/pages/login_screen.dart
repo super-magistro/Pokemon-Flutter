@@ -40,7 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
     await prefs.setString('username', _nameCtrl.text);
     await prefs.setBool('connected', _stayConnected);
 
-    Navigator.pushReplacementNamed(context, '/accueil', arguments: _nameCtrl.text);
+    Navigator.pushReplacementNamed(context, '/homescreen', arguments: _nameCtrl.text);
   }
 
   @override

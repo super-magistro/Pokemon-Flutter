@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../bloc/data_cubit.dart';
 import '../../bloc/data_state.dart';
-import '../molecules/pokemon_list.dart'; // <-- vérifie que ce chemin correspond bien à ton arborescence
+import '../molecules/pokemon_list.dart';
 
 class AccueilScreen extends StatefulWidget {
   const AccueilScreen({super.key});
@@ -22,9 +22,8 @@ class _AccueilScreenState extends State<AccueilScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Pokédex')),
-      body: BlocBuilder<DataCubit, DataState>(
+    return SafeArea(
+      child: BlocBuilder<DataCubit, DataState>(
         builder: (context, state) {
           if (state is DataLoading) {
             return const Center(child: CircularProgressIndicator());
@@ -64,7 +63,8 @@ class _AccueilScreenState extends State<AccueilScreen> {
                           items: types
                               .map((type) => DropdownMenuItem(
                             value: type,
-                            child: Text(type[0].toUpperCase() + type.substring(1)),
+                            child: Text(
+                                type[0].toUpperCase() + type.substring(1)),
                           ))
                               .toList(),
                           onChanged: (value) {
@@ -92,7 +92,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
                   ),
                 ),
                 Expanded(
-                  child: PokemonList(pokemons: pokemons), // ✅ ici c’est bien une List<Map<String, dynamic>>
+                  child: PokemonList(pokemons: pokemons),
                 ),
               ],
             );
